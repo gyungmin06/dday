@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전간수</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--line:#ccd6f6;--title:#5461bd;--num:#414ebd;--star:#adc1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--line:#3d476e;--title:#a7b2f5;--num:#bcc5ff;--star:#6478c4}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:4px}
+/* 크기는 --u 하나로 블록 너비에 맞춰 조절돼요 */
+.card{--u:min(1vw,3.4px);position:relative;width:calc(var(--u)*96);height:calc(var(--u)*80);border:2px solid var(--line);border-radius:calc(var(--u)*7);padding:0 calc(var(--u)*14);display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
+h1{font-size:calc(var(--u)*11);color:var(--title);font-weight:800;letter-spacing:-.03em;line-height:1.35}
+#d{font-size:calc(var(--u)*21);color:var(--num);font-weight:900;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+svg{position:absolute;top:13%;right:13%;width:calc(var(--u)*12);fill:var(--star)}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg viewBox="0 0 40 70" aria-hidden="true"><path d="M20 0C22 22 28 33 40 35C28 37 22 48 20 70C18 48 12 37 0 35C12 33 18 22 20 0Z"/></svg>
+  <h1 id="name"></h1>
+  <div id="d"></div>
+</div>
+<script>
+// 문구와 날짜는 여기만 바꾸면 돼요
+const TITLE = "전간수까지";
+const DATE = "2027-01-25";
+
+function render() {
+  const [y, m, day] = DATE.split("-").map(Number);
+  const k = new Date(Date.now() + 9 * 3600000); // 한국 시간
+  const today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  const n = Math.round((Date.UTC(y, m - 1, day) - today) / 86400000);
+  document.getElementById("name").textContent = TITLE;
+  document.getElementById("d").textContent = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "D+" + -n;
+}
+render();
+setInterval(render, 60000);
+</script>
+</body>
+</html>
